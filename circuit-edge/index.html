@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Most of a Known Circuit · Giannis Antoniadis</title>
+<meta name="description" content="A study, run by AI agents under supervision, of how much of the published indirect-object circuit in GPT-2 small can be removed on clean prompts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+:root { --kept: #2f5fd0; --gone: #c9cfdb; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --kept: #7ea2ff; --gone: #3a4152; } }
+:root[data-theme="dark"] { --kept: #7ea2ff; --gone: #3a4152; }
+.wrap { max-width: 68ch; margin: 0 auto; }
+.wide { max-width: 1040px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.12; margin: 0; }
+h1 { font-size: var(--step-4); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: var(--step-3); font-weight: 700; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.label { font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+section { padding-block: 3.5rem 0; }
+.stack { display: grid; gap: 1rem; }
+.stack-lg { display: grid; gap: 1.75rem; }
+.hero { padding-block: 3.5rem 0; display: grid; gap: 2.5rem; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; }
+.hero .lede { font-size: var(--step-1); color: var(--muted); max-width: 46ch; }
+.verdict { display: inline-flex; font-family: var(--font-mono); font-size: var(--step--1); background: var(--accent-soft); color: var(--accent); padding: 0.35rem 0.7rem; border-radius: 4px; }
+.waffle { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 1rem; display: grid; gap: 0.75rem; min-width: 0; }
+.waffle .cells { display: grid; grid-template-columns: repeat(37, minmax(0, 1fr)); gap: 2px; }
+.waffle .cells i { aspect-ratio: 1; border-radius: 1.5px; background: var(--gone); }
+.waffle .cells i.k { background: var(--kept); }
+.key { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted); }
+.key i { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 2px; margin-right: 0.35rem; vertical-align: -1px; }
+.figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; margin-top: 3rem; }
+.fig { background: var(--surface); padding: 1.1rem; display: grid; gap: 0.3rem; align-content: start; }
+.fig b { font-family: var(--font-display); font-size: var(--step-3); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.fig span { color: var(--muted); font-size: var(--step--1); }
+.chart-card { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 1.25rem; display: grid; gap: 1rem; min-width: 0; }
+.chart-box { overflow-x: auto; }
+.chart-box svg { display: block; width: 100%; min-width: 480px; height: auto; }
+.caption { font-size: var(--step--1); color: var(--muted); }
+svg text { font-family: var(--font-mono); font-size: 11px; fill: var(--muted); }
+svg .grid { stroke: var(--rule); stroke-width: 1; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.note { background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 8px; padding: 1rem 1.1rem; }
+footer.src { padding-block: 3.5rem 2rem; display: grid; gap: 0.75rem; font-size: var(--step--1); color: var(--muted); }
+.refs { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; }
+@media (max-width: 860px) { .hero, .two { grid-template-columns: minmax(0, 1fr); } .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<header class="topbar gutter"><div class="in"><a class="home" href="../">Giannis Antoniadis</a><nav><a href="../#projects" aria-current="page">Projects</a><a href="../#books">Books</a><a href="../#papers">Papers</a></nav></div></header>
+<div class="gutter page">
+<div class="wide">
+  <header class="hero">
+    <div class="stack-lg">
+      <span class="label">A study run by AI agents · November–December 2026</span>
+      <h1>On clean prompts, most of a famous circuit can be switched off</h1>
+      <p class="lede">In 2022, researchers traced the "circuit" GPT-2 small uses to finish sentences like <em>"When Mary and John went to the store, John gave a drink to …"</em> with <em>Mary</em>. I asked how much of that circuit is really needed, and an AI agent ran the study under my supervision. On the task's standard sentences, about four in five of the circuit's connections can be switched off together, and repeated runs switch off nearly the same ones. The planned test on changed prompts was never run.</p>
+      <div><span class="verdict">750 of 963 connections removable on clean prompts</span></div>
+    </div>
+    <div class="waffle" aria-label="Each square is one of the circuit's 963 connections, ordered by the layer they feed: 213 needed, 750 removable">
+      <div class="cells" id="waffle"></div>
+      <div class="key"><span><i style="background:var(--kept)"></i>needed (213)</span><span><i style="background:var(--gone)"></i>removable (750)</span><span>one square per connection, early layers first</span></div>
+    </div>
+  </header>
+
+  <div class="figs" role="list">
+    <div class="fig" role="listitem"><b class="num">78%</b><span>of the published circuit's 963 connections can be removed together</span></div>
+    <div class="fig" role="listitem"><b class="num">+1.7</b><span>points: how much further the trimmed circuit sits from the full model (54.0 → 55.7)</span></div>
+    <div class="fig" role="listitem"><b class="num">0.87</b><span>median overlap of the removed set across 20 reruns on resampled prompts</span></div>
+    <div class="fig" role="listitem"><b class="num">39</b><span>connections the standard test, which judges one at a time, can spare: all among the 750</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="stack">
+    <span class="label">The question</span>
+    <h2>Are "redundant" connections really doing nothing?</h2>
+    <p>Mechanistic interpretability explains a model's behaviour by finding a small circuit: the attention heads and connections between them that do the work. To decide what belongs in a circuit, researchers switch parts off and check whether the circuit still matches the full model. A connection whose removal changes little is called redundant and left out.</p>
+    <p>The plan was to test whether those redundant connections are idle, or whether they protect the model when the prompts change: new names, odd phrasing, longer sentences. A yes would mean circuits found on clean prompts understate what a model needs. The first step was to find which connections of the published circuit can go on clean prompts, and whether that set is stable enough to study.</p>
+  </section>
+</div>
+
+<div class="wide">
+  <section class="stack-lg">
+    <div class="wrap stack" style="margin:0 auto">
+      <span class="label">What we found</span>
+      <h2>Four in five connections can go, and it's the same four in five each time</h2>
+      <p>The agent went through the circuit's 963 connections from least to most important, on 1,000 sentences built from the task's standard templates, and switched each one off for good if the circuit stayed within 2 points of where it started. Points measure how far the circuit's answers sit from the full model's: the average gap, as a percentage of the full model's typical margin for the right name. The published circuit itself sits 54.0 points away, so with everything outside it switched off, its answers already differ from the full model's by about half of that margin on average. 750 connections went, and the trimmed circuit of 213 ended at 55.7 points. The agent then repeated the search 20 times on resampled sentences.</p>
+      <p>The usual test of a circuit judges one connection at a time and could spare only 39 of them, all of which are among the 750. Removing connections together finds far more slack: many connections each matter a little, but the circuit does as well without them as a group.</p>
+    </div>
+    <div class="two">
+      <figure class="chart-card" style="margin:0">
+        <div class="chart-box" id="hist"></div>
+        <figcaption class="caption">How many of the 20 reruns removed each connection. 556 connections were removed every time and 55 never: most of the circuit falls cleanly on one side. Each rerun removed between 713 and 795 connections, and overlapped the first set by 0.83–0.90.</figcaption>
+      </figure>
+      <figure class="chart-card" style="margin:0">
+        <div class="chart-box" id="layers"></div>
+        <figcaption class="caption">Removable and needed connections by the layer they feed into (L = the final output). The late layers, where the circuit's name-moving heads sit, hold most of the connections and most of the removable ones.</figcaption>
+      </figure>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section class="stack">
+    <span class="label">What we didn't get to</span>
+    <h2>The test under changed prompts was never run</h2>
+    <p>The deciding test, fixed in writing before any experiment ran (preregistered), was to switch off the removable connections under changed prompts and compare the damage with switching off an equally strong set from outside the circuit. Outside the circuit there were too few connections as strong as the strongest removable ones to build that comparison as written. A repeat on a current model, Qwen3-0.6B, was tried first on an ordinary CPU at no cost, and the prompt changes barely moved that model, so a null result there would have said little. I stopped the project and kept what is solid: the description above.</p>
+    <div class="note"><p><b>Limits.</b> GPT-2 small dates from 2019, and its circuits are hand-made by researchers. Everything here is on clean prompts. "Removable" means within 2 points of the published circuit, not of the full model, which the circuit itself sits 54.0 points away from under the ablation we used (resampling each switched-off connection's input from another prompt).</p></div>
+  </section>
+
+  <section class="stack">
+    <span class="label">How it was done</span>
+    <h2>Preregistered, run by agents, $5.08 in all</h2>
+    <p>An AI agent ran the project in daily sessions, from a plan and a preregistration written before any experiment; I approved each paid step and each decision. Its code was tested and reviewed, and the removal search ran on a rented RTX 4090.</p>
+  </section>
+
+  <footer class="src">
+    <span class="label">Sources</span>
+    <ol class="refs">
+      <li>Wang, Variengien, Conmy, Shlegeris and Steinhardt. "Interpretability in the Wild: a Circuit for Indirect Object Identification in GPT-2 small." 2022. <a href="https://arxiv.org/abs/2211.00593">arXiv:2211.00593</a></li>
+      <li>Shi, Beltran-Velez, Nazaret, Zheng, Garriga-Alonso, Jesson, Makar and Blei. "Hypothesis Testing the Circuit Hypothesis in LLMs." 2024. <a href="https://arxiv.org/abs/2410.13032">arXiv:2410.13032</a> (the circuit's edges and the minimality test)</li>
+    </ol>
+    <p>The numbers on this page come from the project's result file (December 2026).</p>
+  </footer>
+</div>
+</div>
+<footer class="site-foot gutter"><div class="in"><span>© 2026 Giannis Antoniadis</span><nav><a href="../">Home</a><a href="../#projects">Projects</a><a href="../#books">Books</a></nav></div></footer>
+<script>
+const D = {"hist": [55, 21, 21, 19, 15, 17, 10, 15, 9, 6, 12, 10, 9, 21, 12, 20, 24, 21, 21, 69, 556], "layers": [[0, 4, 5], [1, 2, 2], [2, 11, 4], [3, 8, 12], [4, 18, 7], [5, 49, 22], [6, 30, 8], [7, 63, 28], [8, 81, 19], [9, 133, 26], [10, 201, 49], [11, 134, 21], [12, 16, 10]]};
+const NS = "http://www.w3.org/2000/svg";
+function el(t, a, p) { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); if (p) p.appendChild(n); return n; }
+// Waffle: one square per connection, layer by layer, needed ones last within each layer.
+(function () {
+  const box = document.getElementById("waffle");
+  for (const [L, gone, kept] of D.layers) {
+    for (let i = 0; i < gone; i++) box.appendChild(document.createElement("i"));
+    for (let i = 0; i < kept; i++) { const c = document.createElement("i"); c.className = "k"; box.appendChild(c); }
+  }
+})();
+function bars(id, labels, series, colors, title, xlab) {
+  const W = 520, H = 280, m = { l: 40, r: 10, t: 12, b: 40 };
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": title });
+  const n = labels.length, tot = labels.map((_, i) => series.reduce((s, a) => s + a[i], 0));
+  const top = Math.max(...tot), step = top > 300 ? 100 : top > 100 ? 50 : 10, ymax = Math.ceil(top / step) * step;
+  const y = v => m.t + (H - m.t - m.b) * (1 - v / ymax), bw = (W - m.l - m.r) / n;
+  for (let v = 0; v <= ymax; v += step) { el("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: "grid" }, svg); el("text", { x: m.l - 6, y: y(v) + 4, "text-anchor": "end" }, svg).textContent = v; }
+  labels.forEach((lab, i) => {
+    let base = 0;
+    series.forEach((s, k) => { if (!s[i]) return; el("rect", { x: m.l + i * bw + 1.5, width: bw - 3, y: y(base + s[i]), height: y(base) - y(base + s[i]), fill: colors[k], rx: 1.5 }, svg); base += s[i]; });
+    if (n <= 13 || i % 5 === 0) el("text", { x: m.l + i * bw + bw / 2, y: H - m.b + 16, "text-anchor": "middle" }, svg).textContent = lab;
+  });
+  el("text", { x: (W + m.l) / 2, y: H - 6, "text-anchor": "middle" }, svg).textContent = xlab;
+  document.getElementById(id).appendChild(svg);
+}
+bars("hist", D.hist.map((_, i) => String(i)), [D.hist], ["var(--accent)"], "Connections by how many of the 20 reruns removed them", "reruns (of 20) that removed the connection");
+bars("layers", D.layers.map(r => r[0] === 12 ? "L" : String(r[0])), [D.layers.map(r => r[1]), D.layers.map(r => r[2])], ["var(--gone)", "var(--kept)"], "Removable and needed connections by receiving layer", "layer the connection feeds into");
+</script>
+</body>
+</html>
