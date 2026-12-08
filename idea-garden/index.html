@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Idea Garden · Giannis Antoniadis</title>
+<meta name="description" content="A system that proposes research and product ideas, judges them, writes up the best and runs the ones I accept as small projects with AI agents. What it produced, and what its first projects taught me.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.wrap { max-width: 68ch; margin: 0 auto; }
+.wide { max-width: 1040px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.12; margin: 0; }
+h1 { font-size: var(--step-4); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: var(--step-3); font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: var(--step-1); font-weight: 700; }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.label { font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+section { padding-block: 3.5rem 0; }
+.stack { display: grid; gap: 1rem; }
+.stack-lg { display: grid; gap: 1.75rem; }
+.hero { padding-block: 3.5rem 0; display: grid; gap: 2.5rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+.hero .lede { font-size: var(--step-1); color: var(--muted); max-width: 46ch; }
+.funnel { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 1.1rem; display: grid; gap: 0.7rem; min-width: 0; }
+.row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.75rem; align-items: center; font-size: var(--step--1); }
+.row .bar { height: 1.9rem; border-radius: 4px; background: var(--accent-soft); display: flex; align-items: center; padding-inline: 0.6rem; font-family: var(--font-mono); color: var(--accent); min-width: 2.6rem; }
+.row .lab { color: var(--muted); }
+.flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.step { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 1.1rem; display: grid; gap: 0.5rem; align-content: start; }
+.step .who { font-family: var(--font-mono); font-size: var(--step--1); color: var(--accent); }
+.step p { font-size: var(--step--1); color: var(--muted); }
+.studies { display: grid; gap: 0.9rem; }
+.study { border-top: 1px solid var(--rule); padding-top: 0.9rem; display: grid; gap: 0.35rem; }
+.study .meta { font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted); }
+.lessons { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.7rem; }
+.note { background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 8px; padding: 1rem 1.1rem; }
+footer.src { padding-block: 3.5rem 2rem; font-size: var(--step--1); color: var(--muted); }
+@media (max-width: 860px) { .hero { grid-template-columns: minmax(0, 1fr); } .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .flow { grid-template-columns: minmax(0, 1fr); } .row { grid-template-columns: 6rem minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<header class="topbar gutter"><div class="in"><a class="home" href="../">Giannis Antoniadis</a><nav><a href="../#projects" aria-current="page">Projects</a><a href="../#books">Books</a><a href="../#papers">Papers</a></nav></div></header>
+<div class="gutter page">
+<div class="wide">
+  <header class="hero">
+    <div class="stack-lg">
+      <span class="label">A system I built · since September 2026</span>
+      <h1>The Idea Garden: a system that proposes ideas and tests the best</h1>
+      <p class="lede">I built a system that reads new papers and news, proposes research and product ideas, judges them, writes up the best as short papers, and turns the ones I accept into small projects that AI agents run every day under my approval. Its first projects finished with four studies, and taught me what it was doing wrong.</p>
+    </div>
+    <div class="funnel" aria-label="From pitches to finished studies">
+      <div class="row"><span class="lab">pitches</span><div class="bar" style="width:100%">384</div></div>
+      <div class="row"><span class="lab">written up</span><div class="bar" style="width:16.1%">62</div></div>
+      <div class="row"><span class="lab">projects</span><div class="bar" style="width:1.6%">6</div></div>
+      <div class="row"><span class="lab">finished</span><div class="bar" style="width:1%">4</div></div>
+      <p class="label" style="text-transform:none;letter-spacing:0">All since 28 September 2026. Pitches that pass the judges are written up; a critic promotes the best papers to me; I accepted 6 as projects, and 4 have finished. About $39 of rented GPUs and paid model calls across all six projects; the garden itself runs on a Claude subscription.</p>
+    </div>
+  </header>
+</div>
+
+<div class="wide">
+  <section class="stack-lg">
+    <div class="wrap stack" style="margin:0 auto">
+      <span class="label">How it works</span>
+      <h2>Four stages, with a person at the gate</h2>
+    </div>
+    <div class="flow">
+      <div class="step"><span class="who">1 · propose</span><h3>Pitches from the week's reading</h3><p>An agent reads feeds for each track (machine-learning research, apps, games, content) and writes short pitches, each with a plain summary and what it would produce.</p></div>
+      <div class="step"><span class="who">2 · judge</span><h3>Screens, checks, critics</h3><p>Language-model judges score each pitch on a rubric. The best are checked for prior art, written up as short papers and scored by a critic model; only papers above a set bar reach me.</p></div>
+      <div class="step"><span class="who">3 · decide</span><h3>I accept, revise or drop</h3><p>Each promoted idea reaches me as a plain-language summary, and I accept, revise or drop it. Nothing goes further without my decision.</p></div>
+      <div class="step"><span class="who">4 · run</span><h3>A project with its own agent</h3><p>An accepted idea becomes a repository with a plan and a preregistration. A daily agent does the work, and every paid step waits for my approval.</p></div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section class="stack">
+    <span class="label">What the finished studies found</span>
+    <h2>Four studies, mostly honest negatives</h2>
+    <div class="studies">
+      <div class="study"><span class="meta">tool selection · $18.47</span><h3><a href="../click-models/">Does an AI agent pick the first tool it sees?</a></h3><p>Position tipped choices between equally capable tools in one task family, but none of 8 tests on new task types found a position effect that carried over.</p></div>
+      <div class="study"><span class="meta">interpretability · $5.08</span><h3><a href="../circuit-edge/">On clean prompts, most of a famous circuit can be switched off</a></h3><p>On clean prompts, 750 of the 963 connections in GPT-2 small's indirect-object circuit can be removed together, and reruns remove nearly the same ones.</p></div>
+      <div class="study"><span class="meta">agents · $5.94</span><h3>Do agents give up on a fading tool the way foragers leave a patch?</h3><p>Foraging theory predicts staying longer when switching costs more. Three open models moved at most about a fifth as far as the best strategy does; none reached the bar for a full study, which was set in advance.</p></div>
+      <div class="study"><span class="meta">interpretability · $5.75</span><h3>Does a model's "pain" direction fire on idioms like "I'm killing it"?</h3><p>Barely: the pain word's share of the direction's response was 0.02 to 0.06 across eight small models, against a bar of 0.15 set in advance, so the published direction isn't just reacting to scary words.</p></div>
+    </div>
+    <p>Each study fixed its hypotheses and pass marks in writing before any experiment ran. Two more projects are still running.</p>
+  </section>
+
+  <section class="stack">
+    <span class="label">What I learned</span>
+    <h2>Good process, wrong targets</h2>
+    <p>The process worked: every study was preregistered, stopped by its own rules when the result was negative, and reported as negative. But when another study ended with a result nobody would read, I looked at the whole chain, and found that each stage had handed the next a smaller question:</p>
+    <ol class="lessons">
+      <li><b>The ideas were late.</b> Almost every research pitch built on a paper from the last six months: the garden turned this week's preprints into follow-ups, the same ones everyone else could see.</li>
+      <li><b>Selection rewarded novelty, not reach.</b> A careful twist on a known method passed the judges. Nobody asked who outside the subfield would act on the answer.</li>
+      <li><b>Cheap became the goal.</b> Keeping every step to a few dollars pushed studies onto small, older models, which bought answers to questions nobody at the frontier was asking.</li>
+      <li><b>No one priced a negative result.</b> Plans named a hopeful paper, but none asked what a null would be worth, and for most the honest answer was "a note nobody reads".</li>
+    </ol>
+    <div class="note"><p><b>What changed, from December 2026</b> (too new to show results yet). The garden now measures how recent each idea's closest prior work is and filters out what an unprompted model would suggest first. It reads earlier signals (workshop calls, funding calls, rising repositories) and asks every plan for current models and the value of a negative result before anything is spent. Projects keep a small budget unless an idea is exceptional.</p></div>
+  </section>
+
+  <footer class="src">
+    <p>The garden and most of its projects live in private repositories; the tool-selection study's repository is <a href="https://github.com/ioannisantoniadis/garden-tool-click-models">public</a>. Figures from the garden's logs and the projects' status files, December 2026.</p>
+  </footer>
+</div>
+</div>
+<footer class="site-foot gutter"><div class="in"><span>© 2026 Giannis Antoniadis</span><nav><a href="../">Home</a><a href="../#projects">Projects</a><a href="../#books">Books</a></nav></div></footer>
+</body>
+</html>
