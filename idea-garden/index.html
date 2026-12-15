@@ -52,14 +52,14 @@ footer.src { padding-block: 3.5rem 2rem; font-size: var(--step--1); color: var(-
     <div class="stack-lg">
       <span class="label">A system I built · since September 2026</span>
       <h1>The Idea Garden: a system that proposes ideas and tests the best</h1>
-      <p class="lede">I built a system that reads new papers and news, proposes research and product ideas, judges them, writes up the best as short papers, and turns the ones I accept into small projects that AI agents run every day under my approval. Its first projects finished with four studies, and taught me what it was doing wrong.</p>
+      <p class="lede">I built a system that reads new papers and news, proposes research and product ideas, judges them, writes up the best as short papers, and turns the ones I accept into small projects that AI agents run every day under my approval. Its first projects finished with five studies, and taught me what it was doing wrong.</p>
     </div>
     <div class="funnel" aria-label="From pitches to finished studies">
-      <div class="row"><span class="lab">pitches</span><div class="bar" style="width:100%">384</div></div>
-      <div class="row"><span class="lab">written up</span><div class="bar" style="width:16.1%">62</div></div>
-      <div class="row"><span class="lab">projects</span><div class="bar" style="width:1.6%">6</div></div>
-      <div class="row"><span class="lab">finished</span><div class="bar" style="width:1%">4</div></div>
-      <p class="label" style="text-transform:none;letter-spacing:0">All since 28 September 2026. Pitches that pass the judges are written up; a critic promotes the best papers to me; I accepted 6 as projects, and 4 have finished. About $39 of rented GPUs and paid model calls across all six projects; the garden itself runs on a Claude subscription.</p>
+      <div class="row"><span class="lab">pitches</span><div class="bar" style="width:100%">439</div></div>
+      <div class="row"><span class="lab">written up</span><div class="bar" style="width:13.9%">61</div></div>
+      <div class="row"><span class="lab">projects</span><div class="bar" style="width:1.4%">6</div></div>
+      <div class="row"><span class="lab">finished</span><div class="bar" style="width:1.1%">5</div></div>
+      <p class="label" style="text-transform:none;letter-spacing:0">All since 28 September 2026. Pitches that pass the judges are written up; a critic promotes the best papers to me; I accepted 6 as projects, and 5 have finished. About $42 of rented GPUs and paid model calls across all six projects; the garden itself runs on a Claude subscription.</p>
     </div>
   </header>
 </div>
@@ -82,14 +82,15 @@ footer.src { padding-block: 3.5rem 2rem; font-size: var(--step--1); color: var(-
 <div class="wrap">
   <section class="stack">
     <span class="label">What the finished studies found</span>
-    <h2>Four studies, mostly honest negatives</h2>
+    <h2>Five studies, mostly honest negatives</h2>
     <div class="studies">
       <div class="study"><span class="meta">tool selection · $18.47</span><h3><a href="../click-models/">Does an AI agent pick the first tool it sees?</a></h3><p>Position tipped choices between equally capable tools in one task family, but none of 8 tests on new task types found a position effect that carried over.</p></div>
       <div class="study"><span class="meta">interpretability · $5.08</span><h3><a href="../circuit-edge/">On clean prompts, most of a famous circuit can be switched off</a></h3><p>On clean prompts, 750 of the 963 connections in GPT-2 small's indirect-object circuit can be removed together, and reruns remove nearly the same ones.</p></div>
+      <div class="study"><span class="meta">agents · $7.11</span><h3><a href="../failure-probes/">A probe that warns an AI agent will fail mostly reads which task it is</a></h3><p>A published early-failure probe, rebuilt on three open models, scored 0.72 to 0.76 across tasks, and knowing only the task did as well; comparing tries of the same task, it scored 0.54 to 0.66.</p></div>
       <div class="study"><span class="meta">agents · $5.94</span><h3>Do agents give up on a fading tool the way foragers leave a patch?</h3><p>Foraging theory predicts staying longer when switching costs more. Three open models moved at most about a fifth as far as the best strategy does; none reached the bar for a full study, which was set in advance.</p></div>
       <div class="study"><span class="meta">interpretability · $5.75</span><h3>Does a model's "pain" direction fire on idioms like "I'm killing it"?</h3><p>Barely: the pain word's share of the direction's response was 0.02 to 0.06 across eight small models, against a bar of 0.15 set in advance, so the published direction isn't just reacting to scary words.</p></div>
     </div>
-    <p>Each study fixed its hypotheses and pass marks in writing before any experiment ran. Two more projects are still running.</p>
+    <p>Each study fixed its hypotheses and pass marks in writing before any experiment ran. One more project is still running.</p>
   </section>
 
   <section class="stack">

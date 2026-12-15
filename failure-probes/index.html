@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>An Early-Failure Probe, Rebuilt · Giannis Antoniadis</title>
+<meta name="description" content="A preregistered study, run by AI agents under supervision, of what a published early-failure probe for LLM agents reads: mostly which task it is.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+:root { --across: var(--accent); --within: #b86e00; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --across: #7ea2ff; --within: #f0a84a; } }
+:root[data-theme="dark"] { --across: #7ea2ff; --within: #f0a84a; }
+.wrap { max-width: 68ch; margin: 0 auto; }
+.wide { max-width: 1040px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.12; margin: 0; }
+h1 { font-size: var(--step-4); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: var(--step-3); font-weight: 700; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.label { font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+section { padding-block: 3.5rem 0; }
+.stack { display: grid; gap: 1rem; }
+.stack-lg { display: grid; gap: 1.75rem; }
+.hero { padding-block: 3.5rem 0; display: grid; gap: 2.5rem; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; }
+.hero .lede { font-size: var(--step-1); color: var(--muted); max-width: 46ch; }
+.verdict { display: inline-flex; font-family: var(--font-mono); font-size: var(--step--1); background: var(--accent-soft); color: var(--accent); padding: 0.35rem 0.7rem; border-radius: 4px; }
+.waffle { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 1rem; display: grid; gap: 0.75rem; min-width: 0; }
+.waffle .cells { display: grid; grid-template-columns: repeat(37, minmax(0, 1fr)); gap: 2px; }
+.waffle .cells i { aspect-ratio: 1; border-radius: 1.5px; background: var(--gone); }
+.waffle .cells i.k { background: var(--kept); }
+.key { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted); }
+.key i { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 2px; margin-right: 0.35rem; vertical-align: -1px; }
+.figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; margin-top: 3rem; }
+.fig { background: var(--surface); padding: 1.1rem; display: grid; gap: 0.3rem; align-content: start; }
+.fig b { font-family: var(--font-display); font-size: var(--step-3); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.fig span { color: var(--muted); font-size: var(--step--1); }
+.chart-card { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 1.25rem; display: grid; gap: 1rem; min-width: 0; }
+.chart-box { overflow-x: auto; }
+.chart-box svg { display: block; width: 100%; min-width: 480px; height: auto; }
+.caption { font-size: var(--step--1); color: var(--muted); }
+svg text { font-family: var(--font-mono); font-size: 11px; fill: var(--muted); }
+svg .grid { stroke: var(--rule); stroke-width: 1; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.note { background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 8px; padding: 1rem 1.1rem; }
+footer.src { padding-block: 3.5rem 2rem; display: grid; gap: 0.75rem; font-size: var(--step--1); color: var(--muted); }
+.refs { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; }
+@media (max-width: 860px) { .hero, .two { grid-template-columns: minmax(0, 1fr); } .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.mini { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 1rem; display: grid; gap: 0.75rem; min-width: 0; }
+.mini svg { display: block; width: 100%; height: auto; }
+.tbl { width: 100%; border-collapse: collapse; font-size: var(--step--1); font-variant-numeric: tabular-nums; }
+.tbl th, .tbl td { text-align: right; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--rule); }
+.tbl th:first-child, .tbl td:first-child { text-align: left; }
+.tbl th { font-family: var(--font-mono); font-weight: 500; color: var(--muted); }
+.tbl-wrap { overflow-x: auto; }
+</style>
+</head>
+<body>
+<header class="topbar gutter"><div class="in"><a class="home" href="../">Giannis Antoniadis</a><nav><a href="../#projects" aria-current="page">Projects</a><a href="../#books">Books</a><a href="../#papers">Papers</a></nav></div></header>
+<div class="gutter page">
+<div class="wide">
+  <header class="hero">
+    <div class="stack-lg">
+      <span class="label">A study run by AI agents · November–December 2026</span>
+      <h1>A probe that warns an AI agent will fail mostly reads which task it is</h1>
+      <p class="lede">A 2026 paper reports that a simple probe on an AI agent's internal state can tell, from the agent's very first move, whether it will fail the task. I asked what such a probe actually reads, and an AI agent ran the study under my supervision on three open models. Our rebuild of the probe mostly recognises hard tasks. Asked to tell a failing try from a successful try of the same task, it is at chance on one model and weak on another, and on the third a baseline that reads only text lengths scored higher.</p>
+      <div><span class="verdict">at the first move, mostly a task-difficulty estimator</span></div>
+    </div>
+    <figure class="mini" style="margin:0">
+      <div class="key"><span><i style="background:var(--across)"></i>across tasks</span><span><i style="background:var(--within)"></i>within a task</span></div>
+      <div id="hero-chart"></div>
+      <figcaption class="caption">How well the probe predicts failure at the agent's first move, per model (AUROC: 0.5 is a coin flip, 1 is perfect). Across tasks it does fairly well. Within a task it is at chance or weak on two models, and on Qwen3.5-9B just over the 0.65 bar set in advance.</figcaption>
+    </figure>
+  </header>
+
+  <div class="figs" role="list">
+    <div class="fig" role="listitem"><b class="num">0.72–0.76</b><span>the probe's score across tasks on the three models (the paper reports 0.86)</span></div>
+    <div class="fig" role="listitem"><b class="num">98–120%</b><span>of the probe's margin over chance kept by a reading that knows only the task (above 100%: it does better)</span></div>
+    <div class="fig" role="listitem"><b class="num">0.54–0.66</b><span>the probe's score within a task, comparing tries of the same task</span></div>
+    <div class="fig" role="listitem"><b class="num">6,000</b><span>games played: 200 tasks, ten tries each, on each of three models</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="stack">
+    <span class="label">The question</span>
+    <h2>Does an early warning read the run, or the task?</h2>
+    <p>An AI agent that is going to fail wastes compute until it does. A probe that warns early could stop the run, retry it, or hand the task to a stronger model. The paper we checked [1] trains a probe, a simple classifier on the agent's internal state, and reports that in TextCraft, a text game built on Minecraft's crafting recipes, it already separates failing from successful games at the agent's first move.</p>
+    <p>Two very different things could produce that result. The probe could read how hard the task is: some tasks are lost by almost every try and others won by almost every try, and the task's text alone gives that away. Or it could read something about this particular run, such as a first move the model's state already registers as a mistake. The first is useful for sending hard tasks to a stronger agent. Only the second would let you stop a run that is going wrong.</p>
+  </section>
+
+  <section class="stack">
+    <span class="label">What we did</span>
+    <h2>Rebuild the probe, then score it two ways</h2>
+    <p>The agent rebuilt the first-move probe as the paper describes, on Qwen2.5-7B (the model the paper used) and two current open models, Olmo-3-7B and Qwen3.5-9B. Each model played the 200 test tasks ten times. The score is the AUROC: the chance that a failing game gets a higher warning than a successful one. <em>Across tasks</em>, as in the paper, every failing game is compared with every successful one. <em>Within a task</em>, only tries of the same task are compared, so knowing the task cannot help. The rules for reading the result, including a bar of 0.65 within a task, were written down in advance.</p>
+    <p>To see how much of the probe is the task, each game's warning was also replaced by the average warning of the other nine tries of its task: a reading that knows the task, and nothing about this try.</p>
+  </section>
+</div>
+
+<div class="wide">
+  <section class="stack-lg">
+    <div class="wrap stack" style="margin:0 auto">
+      <span class="label">What we found</span>
+      <h2>Knowing the task does as well as the probe</h2>
+      <p>Across tasks, the probe scores 0.72 to 0.76, short of the paper's 0.86. The task average of the other tries scores as well or better on all three models, keeping 98%, 120% and 106% of the probe's margin over chance. A probe that sees only the task's prompt, before the agent has done anything, also scores 0.73 to 0.77. Part of the reason is arithmetic. With 200 tasks and ten tries each, fewer than 0.3% of the failing-versus-successful pairs behind an across-task score are two tries of the same task, so that score is decided almost entirely by comparing different tasks.</p>
+      <p>Within a task the probe is much weaker: at chance on Olmo-3-7B (0.54), small but real on Qwen2.5-7B (0.60, below the bar), and just over the bar on Qwen3.5-9B (0.66, 95% interval 0.63–0.70). On that model, a text-lengths baseline scored 0.72 within a task (the difference was not tested). It reads no internal state, only three lengths: the task's text, the conversation so far, and the agent's first move; within a task, only the first move's length changes.</p>
+    </div>
+    <figure class="chart-card" style="margin:0">
+      <div class="key"><span><i style="background:var(--across)"></i>probe, across tasks</span><span><i style="background:var(--muted)"></i>task average, across tasks</span><span><i style="background:var(--within)"></i>probe, within a task</span><span><i style="border:1.5px solid var(--within);background:transparent"></i>text lengths, within a task</span></div>
+      <div class="chart-box" id="main-chart"></div>
+      <figcaption class="caption">AUROC for predicting failure at the first move, with 95% intervals from resampling tasks. Dashed lines: chance (0.5) and the 0.65 bar set in advance for a probe that reads the run; the diamond is the paper's figure for Qwen2.5-7B. Differences between models were not tested, and the models also differ in how often they win (13% to 52%).</figcaption>
+    </figure>
+  </section>
+</div>
+
+<div class="wrap">
+  <section class="stack">
+    <span class="label">What it means</span>
+    <h2>At the first move it is a router, not a stop button</h2>
+    <p>For people evaluating early-failure monitors: report the within-task score beside the usual one, and compare the probe with a reading that knows only the task. On any benchmark whose tasks differ a lot in difficulty, an early-failure score can look good by ranking tasks alone. For people building with them: a probe like this can say which tasks an agent tends to lose, so they go to a stronger agent from the start. On two of the three models it is a poor basis for stopping a particular run.</p>
+    <div class="note"><p><b>Limits.</b> Our probe is not the paper's probe: it scored 0.73–0.75 on Qwen2.5-7B in each of three set-ups (our prompt, the benchmark's own prompt, and that prompt with the model's default sampling), against the published 0.86, so the published probe could read more of the run than ours. We tested the probe as the paper trains it; one trained only to compare tries of the same task might do better. The deciding readings are at the first move; later in the game the within-task score rises to 0.64–0.72. Three models and one game. And if much of whether a try fails is luck after the first move, no first-move score can get far above chance within a task; we did not estimate that ceiling.</p></div>
+  </section>
+
+  <section class="stack">
+    <span class="label">How it was done</span>
+    <h2>Preregistered, run by agents, $7.11 in all</h2>
+    <p>An AI agent ran the project in daily sessions, from a plan and a preregistration written before any probe was fitted; I approved each paid step and each decision. When the reproduction fell short of the published figure, the study was refocused, in writing, on what the probe reads, and the rules for the two current models were fixed before either had played a game. The games ran on rented GPUs, and the note's tables are filled from the result files by a script.</p>
+  </section>
+
+  <footer class="src">
+    <span class="label">Sources</span>
+    <ol class="refs">
+      <li>Ruan, Huang, Zhou, Wei, Lin, Wang and Sun. "Doomed from the Start: Early Abort of LLM Agent Episodes via a Recall-Controlled Probe Cascade." 2026. <a href="https://arxiv.org/abs/2607.06503">arXiv:2607.06503</a></li>
+      <li>Prasad, Koller, Hartmann, Clark, Sabharwal, Bansal and Khot. "ADaPT: As-Needed Decomposition and Planning with Language Models." 2024. <a href="https://arxiv.org/abs/2311.05772">arXiv:2311.05772</a> (TextCraft)</li>
+    </ol>
+    <p>The numbers on this page come from the project's result files (December 2026).</p>
+  </footer>
+</div>
+</div>
+<footer class="site-foot gutter"><div class="in"><span>© 2026 Giannis Antoniadis</span><nav><a href="../">Home</a><a href="../#projects">Projects</a><a href="../#books">Books</a></nav></div></footer>
+<script>
+const D = {"Qwen2.5-7B": {"pooled": [0.7415, 0.6923, 0.7875], "task": [0.7369, 0.6785, 0.7893], "within": [0.6016, 0.5496, 0.6558], "within_share": 0.002237962300717532, "length_within": [0.5725, 0.5263, 0.6178]}, "Olmo-3-7B": {"pooled": [0.7191, 0.6675, 0.7667], "task": [0.7633, 0.7005, 0.8159], "within": [0.5381, 0.4848, 0.5904], "within_share": 0.0029431264334862386, "length_within": [0.5468, 0.4905, 0.6009]}, "Qwen3.5-9B": {"pooled": [0.7557, 0.7265, 0.7843], "task": [0.7705, 0.7285, 0.8074], "within": [0.6645, 0.6259, 0.7044], "within_share": 0.002552613876609648, "length_within": [0.7241, 0.6892, 0.7591]}};
+const NS = "http://www.w3.org/2000/svg";
+function el(t, a, p) { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); if (p) p.appendChild(n); return n; }
+const MODELS = ["Qwen2.5-7B", "Olmo-3-7B", "Qwen3.5-9B"];
+const LO = 0.45, HI = 0.9;
+function axis(svg, x, top, bottom, W) {
+  for (let v = 0.5; v <= 0.9001; v += 0.1) {
+    el("line", { x1: x(v), x2: x(v), y1: top, y2: bottom, class: "grid" }, svg);
+    el("text", { x: x(v), y: bottom + 16, "text-anchor": "middle" }, svg).textContent = v.toFixed(1);
+  }
+  for (const [v, lab] of [[0.5, "chance"], [0.65, "bar"]]) {
+    el("line", { x1: x(v), x2: x(v), y1: top - 4, y2: bottom, stroke: "var(--muted)", "stroke-dasharray": "3 3", "stroke-width": 1 }, svg);
+    el("text", { x: x(v), y: top - 8, "text-anchor": "middle" }, svg).textContent = lab;
+  }
+}
+// Hero: across vs within, one line per model.
+(function () {
+  const W = 420, H = 190, m = { l: 92, r: 14, t: 26, b: 30 };
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Probe AUROC across tasks and within a task, per model" });
+  const x = v => m.l + (W - m.l - m.r) * (v - LO) / (HI - LO), rowH = (H - m.t - m.b) / 3;
+  axis(svg, x, m.t, H - m.b, W);
+  MODELS.forEach((name, i) => {
+    const y = m.t + rowH * (i + 0.5), a = D[name].pooled[0], w = D[name].within[0];
+    el("text", { x: m.l - 10, y: y + 4, "text-anchor": "end" }, svg).textContent = name;
+    el("line", { x1: x(w), x2: x(a), y1: y, y2: y, stroke: "var(--rule)", "stroke-width": 3 }, svg);
+    el("circle", { cx: x(a), cy: y, r: 6, fill: "var(--across)" }, svg);
+    el("circle", { cx: x(w), cy: y, r: 6, fill: "var(--within)" }, svg);
+  });
+  document.getElementById("hero-chart").appendChild(svg);
+})();
+// Main: four readings per model, with 95% intervals.
+(function () {
+  const ROWS = [["pooled", "probe, across tasks", "var(--across)", true], ["task", "task average, across", "var(--muted)", true], ["within", "probe, within a task", "var(--within)", true], ["length_within", "text lengths, within", "var(--within)", false]];
+  const W = 800, m = { l: 250, r: 90, t: 30, b: 34 }, rowH = 22, gap = 18;
+  const H = m.t + m.b + MODELS.length * ROWS.length * rowH + (MODELS.length - 1) * gap;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "AUROC with 95% intervals for four readings on each of three models" });
+  const x = v => m.l + (W - m.l - m.r) * (v - LO) / (HI - LO);
+  axis(svg, x, m.t, H - m.b, W);
+  el("text", { x: (m.l + W - m.r) / 2, y: H - 2, "text-anchor": "middle" }, svg).textContent = "AUROC for predicting failure at the first move";
+  let y0 = m.t;
+  MODELS.forEach((name, i) => {
+    el("text", { x: 4, y: y0 + rowH * 0.7, style: "font-weight:500;fill:var(--ink)" }, svg).textContent = name;
+    ROWS.forEach(([key, lab, col, filled], j) => {
+      const y = y0 + rowH * (j + 0.5), [p, lo, hi] = D[name][key];
+      el("text", { x: m.l - 10, y: y + 4, "text-anchor": "end" }, svg).textContent = lab;
+      el("line", { x1: x(lo), x2: x(hi), y1: y, y2: y, stroke: col, "stroke-width": 2, opacity: 0.6 }, svg);
+      el("circle", { cx: x(p), cy: y, r: 5, fill: filled ? col : "var(--surface)", stroke: col, "stroke-width": 2 }, svg);
+      el("text", { x: x(hi) + 8, y: y + 4 }, svg).textContent = p.toFixed(2);
+      if (name === "Qwen2.5-7B" && key === "pooled") {
+        const px = x(0.86);
+        el("path", { d: `M${px} ${y - 6}L${px + 6} ${y}L${px} ${y + 6}L${px - 6} ${y}Z`, fill: "none", stroke: "var(--ink)", "stroke-width": 1.5 }, svg);
+        el("text", { x: px + 10, y: y + 4 }, svg).textContent = "paper: 0.86";
+      }
+    });
+    y0 += ROWS.length * rowH + gap;
+  });
+  document.getElementById("main-chart").appendChild(svg);
+})();
+</script>
+</body>
+</html>
