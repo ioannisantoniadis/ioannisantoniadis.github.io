@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Naming the Lemma · Giannis Antoniadis</title>
+<meta name="description" content="A preregistered study, run by an AI agent under supervision: can a frontier model name the Lean lemma behind a set of proof states? About a third of the time, so the study stopped at its gate; a revised prompt looked like a pass until a random control caught it guessing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+:root { --across: var(--accent); --within: #b86e00; --sonnet: var(--accent); --opus: #b86e00; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --across: #7ea2ff; --within: #f0a84a; --sonnet: #7ea2ff; --opus: #f0a84a; } }
+:root[data-theme="dark"] { --across: #7ea2ff; --within: #f0a84a; --sonnet: #7ea2ff; --opus: #f0a84a; }
+.wrap { max-width: 68ch; margin: 0 auto; }
+.wide { max-width: 1040px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.12; margin: 0; }
+h1 { font-size: var(--step-4); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: var(--step-3); font-weight: 700; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.label { font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+section { padding-block: 3.5rem 0; }
+.stack { display: grid; gap: 1rem; }
+.stack-lg { display: grid; gap: 1.75rem; }
+.hero { padding-block: 3.5rem 0; display: grid; gap: 2.5rem; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; }
+.hero .lede { font-size: var(--step-1); color: var(--muted); max-width: 46ch; }
+.verdict { display: inline-flex; font-family: var(--font-mono); font-size: var(--step--1); background: var(--accent-soft); color: var(--accent); padding: 0.35rem 0.7rem; border-radius: 4px; }
+.waffle { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 1rem; display: grid; gap: 0.75rem; min-width: 0; }
+.waffle .cells { display: grid; grid-template-columns: repeat(37, minmax(0, 1fr)); gap: 2px; }
+.waffle .cells i { aspect-ratio: 1; border-radius: 1.5px; background: var(--gone); }
+.waffle .cells i.k { background: var(--kept); }
+.key { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted); }
+.key i { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 2px; margin-right: 0.35rem; vertical-align: -1px; }
+.figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; margin-top: 3rem; }
+.fig { background: var(--surface); padding: 1.1rem; display: grid; gap: 0.3rem; align-content: start; }
+.fig b { font-family: var(--font-display); font-size: var(--step-3); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.fig span { color: var(--muted); font-size: var(--step--1); }
+.chart-card { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 1.25rem; display: grid; gap: 1rem; min-width: 0; }
+.chart-box { overflow-x: auto; }
+.chart-box svg { display: block; width: 100%; min-width: 480px; height: auto; }
+.caption { font-size: var(--step--1); color: var(--muted); }
+svg text { font-family: var(--font-mono); font-size: 11px; fill: var(--muted); }
+svg .grid { stroke: var(--rule); stroke-width: 1; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.note { background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 8px; padding: 1rem 1.1rem; }
+footer.src { padding-block: 3.5rem 2rem; display: grid; gap: 0.75rem; font-size: var(--step--1); color: var(--muted); }
+.refs { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; }
+@media (max-width: 860px) { .hero, .two { grid-template-columns: minmax(0, 1fr); } .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.mini { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 1rem; display: grid; gap: 0.75rem; min-width: 0; }
+.mini svg { display: block; width: 100%; height: auto; }
+.tbl { width: 100%; border-collapse: collapse; font-size: var(--step--1); font-variant-numeric: tabular-nums; }
+.tbl th, .tbl td { text-align: right; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--rule); }
+.tbl th:first-child, .tbl td:first-child { text-align: left; }
+.tbl th { font-family: var(--font-mono); font-weight: 500; color: var(--muted); }
+.tbl-wrap { overflow-x: auto; }
+</style>
+</head>
+<body>
+<header class="topbar gutter"><div class="in"><a class="home" href="../">Giannis Antoniadis</a><nav><a href="../#projects" aria-current="page">Projects</a><a href="../#books">Books</a><a href="../#papers">Papers</a></nav></div></header>
+<div class="gutter page">
+<div class="wide">
+  <header class="hero">
+    <div class="stack-lg">
+      <span class="label">A study run by an AI agent · December 2026</span>
+      <h1>Can an AI name the lemma behind a proof? Not often enough, so the study stopped early</h1>
+      <p class="lede">I wanted to look inside an AI system that writes mathematical proofs and turn what it has learned into statements a proof checker can check. Everything rested on one step, so an AI agent tested it first, cheaply: shown examples of where a known fact is used, can a frontier model write that fact down? About a third of the time. The study stopped at its gate, and a revised prompt that seemed to pass turned out to be guessing.</p>
+      <div><span class="verdict">stopped at its gate · a prompt fix caught guessing</span></div>
+    </div>
+    <figure class="mini" style="margin:0">
+      <div class="key"><span><i style="background:var(--sonnet)"></i>Claude Sonnet 5.6</span><span><i style="background:var(--opus)"></i>Claude Opus 5.6</span></div>
+      <div id="hero-chart"></div>
+      <figcaption class="caption">Lemmas written correctly, out of 20, as Lean graded them. The bar, set in advance, was 8. The revised prompt's higher scores (hollow) were not credited, because the same prompt made both models name test lemmas for random examples.</figcaption>
+    </figure>
+  </header>
+
+  <div class="figs" role="list">
+    <div class="fig" role="listitem"><b class="num">6 and 7</b><span>of 20 lemmas written by Sonnet and Opus in the first test, against a bar of 8</span></div>
+    <div class="fig" role="listitem"><b class="num">6 and 8</b><span>of 20 random sets where the revised prompt made them name a test lemma (flag at 6)</span></div>
+    <div class="fig" role="listitem"><b class="num">0</b><span>of the same 20 random sets under the first prompt, for Sonnet</span></div>
+    <div class="fig" role="listitem"><b class="num">$6.32</b><span>spent of a $25 budget, in ten days; the $12 GPU stage never ran</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="stack">
+    <span class="label">The idea</span>
+    <h2>Read a prover's patterns back as lemmas</h2>
+    <p>Lean is a proof assistant: a program that checks mathematical proofs and accepts only correct ones. Its shared library, Mathlib [4], holds well over a hundred thousand proved facts, called <em>lemmas</em>. AI systems now write Lean proofs one step at a time; we studied an open one, BFS-Prover-V2, a 7-billion-parameter model [1].</p>
+    <p>Such a model must have learned internal patterns that help it choose each step. A sparse autoencoder [2] can split its internal activity into thousands of such patterns, or <em>features</em>, and some researchers hope that features hold concepts people have never named [3]. The plan was to find the features the prover relies on, show the examples where each is active to a frontier model, and ask it to write the feature down as a Lean statement, which Lean would then check.</p>
+  </section>
+
+  <section class="stack">
+    <span class="label">The gate</span>
+    <h2>First, can a model write down a lemma we already know?</h2>
+    <p>If a frontier model cannot name what a set of examples shares when the answer is a known lemma, it is unlikely to manage it for a feature, where we don't even know an answer exists. So before renting GPUs, the agent ran that test, with its rules written down in advance. For each of 20 lemmas that published proofs use often, such as "a square is never negative", the model saw 20 <em>proof states</em> (a goal still to be proved, with its assumptions) whose next step uses the lemma, beside 20 similar states whose next step does not. It had to write the lemma as a Lean statement, or say the set shares none. Lean graded every answer: it counted if it was the lemma itself or followed from it in one step, and an answer Lean's automation could prove on its own never counted, so trivial statements earned nothing.</p>
+    <p>The bar was 8 of 20, the rate the main study would have needed from features. The models also saw 20 random sets of states, where they should decline: a very common lemma is used by a few states in almost any set, but that does not make it what the set shares. If a model named a test lemma on 6 or more of them, a <em>guessing flag</em> went up and its scores would not be credited.</p>
+  </section>
+</div>
+
+<div class="wide">
+  <section class="stack-lg">
+    <div class="wrap stack" style="margin:0 auto">
+      <span class="label">What happened</span>
+      <h2>A third of the time, and a fix that made them guess</h2>
+      <p>Sonnet wrote 6 of the 20 lemmas and Opus 7, and both declined on every random set. The GPU stage was cancelled, as the rules said. Reading the answers showed two avoidable failures: the prompt told models to decline on "advice about which tactic to use", and Sonnet declined on lemmas that proofs pass to an automatic command as hints (as in <code>nlinarith [sq_nonneg x]</code>); and Opus used names from a newer Mathlib than the one Lean checked against.</p>
+      <p>So the agent revised the prompt and tested it on 20 lemmas the study had not used, with the first prompt on the same lemmas for comparison. The revision removed the failures it targeted, and each model wrote 3 more lemmas: Sonnet 6 against 3, Opus 9 against 6, which clears the bar. The new lemmas were harder: under the first prompt Sonnet wrote 3 of them, against 6 in the first test. But on 20 new random sets, the revised prompt made Sonnet name a test lemma on 6 and Opus on 8, mostly "a square is never negative". The flag went up for both, so the stop stands. Run on those same random sets, the first prompt made Sonnet decline on all 20: the prompt change itself had turned refusals into guesses. (Opus was not rerun: Sonnet alone answered the question, and Opus would have needed more credit on the API key.)</p>
+    </div>
+    <figure class="chart-card" style="margin:0">
+      <div class="key"><span><i style="background:var(--sonnet)"></i>Sonnet 5.6</span><span><i style="background:var(--opus)"></i>Opus 5.6</span><span><i style="border:1.5px solid var(--muted);background:transparent"></i>not run</span></div>
+      <div class="chart-box" id="main-chart"></div>
+      <figcaption class="caption">Left: lemmas written correctly, out of 20 (bar 8); hollow dots were not credited. Right: random sets where the model named a test lemma instead of declining, out of 20 (flag at 6). The first test and the follow-up used different lemmas and different random sets. With 20 items, one or two either way is within chance: Sonnet's first 6 of 20 has a 95% interval of 15% to 52%.</figcaption>
+    </figure>
+  </section>
+</div>
+
+<div class="wrap">
+  <section class="stack">
+    <span class="label">What it means</span>
+    <h2>Rerun the control after every prompt change</h2>
+    <p>Judged on the target lemmas alone, the revised prompt looked like a pass for Opus. Only the random-set control, run again under the new prompt, showed it. Anyone who tunes a prompt to pull statements out of a model should do the same: a wording that stops a model refusing where it should answer can also stop it refusing where it should refuse.</p>
+    <p>The big question stays open. We never tested whether the prover's features hold concepts Mathlib doesn't name, and a small trial of the GPU stage gave a warning sign: of the 351 features that fired often enough to study, 1 lined up closely with a known lemma, where the main stage needed at least 20 such features, each for a different lemma.</p>
+    <div class="note"><p><b>Limits.</b> Twenty lemmas a set and one answer per set, so the measure is coarse. Both models come from one family, Anthropic's, as does the agent that ran the study, which is a possible conflict of interest; Lean, not a model, graded every answer. The revised prompt was written after the first result, so it could only qualify the stop, never undo it.</p></div>
+  </section>
+
+  <section class="stack">
+    <span class="label">How it was done, and what I'd change</span>
+    <h2>$6.32, ten days, and a third of the work spent too early</h2>
+    <p>An AI agent planned the details, wrote the code and ran every step in about 30 scheduled sessions; I approved each design choice and each paid step before it ran, 21 decisions in all. It spent $4.42 on model APIs and $1.89 on rented GPUs (rounded). But about a third of those sessions, and all the GPU money, went into building and trying out the GPU stage before the gate had run, because the plan's rules asked for every method to run once before the plan was fixed. Next time the gate gets its own earlier plan, with about 40 lemmas and two prompt wordings, each with its own random control. I've made that change to how the system that ran this study plans its projects.</p>
+  </section>
+
+  <footer class="src">
+    <span class="label">Sources</span>
+    <ol class="refs">
+      <li>Xin et al. "BFS-Prover-V2: Scaling up Multi-Turn Off-Policy RL and Multi-Agent Tree Search for LLM Step-Provers." 2025. <a href="https://arxiv.org/abs/2509.06493">arXiv:2509.06493</a></li>
+      <li>Cunningham, Ewart, Riggs, Huben and Sharkey. "Sparse Autoencoders Find Highly Interpretable Features in Language Models." 2023. <a href="https://arxiv.org/abs/2309.08600">arXiv:2309.08600</a></li>
+      <li>Peng, Movva, Kleinberg, Pierson and Garg. "Position: Use Sparse Autoencoders to Discover Unknowns." ICML 2026. <a href="https://arxiv.org/abs/2506.23845">arXiv:2506.23845</a></li>
+      <li>The mathlib Community. "The Lean Mathematical Library." CPP 2020. <a href="https://arxiv.org/abs/1910.09336">arXiv:1910.09336</a></li>
+    </ol>
+    <p>The numbers on this page come from the project's result files (December 2026). The short paper, with both prompts, every lemma and every answer, is available on request.</p>
+  </footer>
+</div>
+</div>
+<footer class="site-foot gutter"><div class="in"><span>© 2027 Giannis Antoniadis</span><nav><a href="../">Home</a><a href="../#projects">Projects</a><a href="../#books">Books</a></nav></div></footer>
+<script>
+const NS = "http://www.w3.org/2000/svg";
+function el(t, a, p) { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); if (p) p.appendChild(n); return n; }
+// From results/m2/oracle.json, revised_oracle.json (s1, s2, s4) and old_prompt_control.json.
+const REC = [["First test · first prompt", 6, 7], ["New lemmas · first prompt", 3, 6], ["New lemmas · revised prompt", 6, 9]];
+const RND = [["First test's random sets · first prompt", 0, 0], ["New random sets · revised prompt", 6, 8], ["Same new sets · first prompt", 0, null]];
+function panel(svg, rows, x0, x1, top, rowH, line, lineLab, labW, labW2) {
+  const x = v => x0 + (x1 - x0) * v / 20;
+  const bottom = top + rows.length * rowH;
+  for (let v = 0; v <= 20; v += 5) {
+    el("line", { x1: x(v), x2: x(v), y1: top, y2: bottom, class: "grid" }, svg);
+    el("text", { x: x(v), y: bottom + 16, "text-anchor": "middle" }, svg).textContent = v;
+  }
+  el("line", { x1: x(line), x2: x(line), y1: top - 4, y2: bottom, stroke: "var(--muted)", "stroke-dasharray": "3 3" }, svg);
+  el("text", { x: x(line), y: top - 8, "text-anchor": "middle" }, svg).textContent = lineLab;
+  rows.forEach(([lab, s, o], i) => {
+    const y = top + rowH * (i + 0.5);
+    if (labW) el("text", { x: x0 - 10, y: y + 4, "text-anchor": "end" }, svg).textContent = lab;
+    const hollow = lab.includes("revised") && !labW2;
+    el("circle", { cx: x(s), cy: y - 5, r: 5, fill: hollow ? "var(--surface)" : "var(--sonnet)", stroke: "var(--sonnet)", "stroke-width": 2 }, svg);
+    el("text", { x: x(s) + 9, y: y - 1 }, svg).textContent = s;
+    if (o === null) { el("circle", { cx: x0 + 4, cy: y + 7, r: 4.5, fill: "none", stroke: "var(--muted)", "stroke-width": 1.5 }, svg); el("text", { x: x0 + 13, y: y + 11 }, svg).textContent = "Opus not run"; }
+    else { el("circle", { cx: x(o), cy: y + 7, r: 5, fill: hollow ? "var(--surface)" : "var(--opus)", stroke: "var(--opus)", "stroke-width": 2 }, svg); el("text", { x: x(o) + 9, y: y + 11 }, svg).textContent = o; }
+  });
+}
+(function () {
+  const W = 420, H = 180;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Lemmas written correctly out of 20, per prompt and model" });
+  panel(svg, REC, 200, W - 24, 28, 40, 8, "bar", true);
+  document.getElementById("hero-chart").appendChild(svg);
+})();
+(function () {
+  const W = 860, H = 200;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Lemmas written and random sets answered with a test lemma, per prompt and model" });
+  panel(svg, REC, 180, 400, 34, 44, 8, "bar", true);
+  panel(svg, RND, 640, 840, 34, 44, 6, "flag", true, true);
+  el("text", { x: 290, y: H - 2, "text-anchor": "middle" }, svg).textContent = "lemmas written, of 20";
+  el("text", { x: 740, y: H - 2, "text-anchor": "middle" }, svg).textContent = "random sets with a test lemma, of 20";
+  document.getElementById("main-chart").appendChild(svg);
+})();
+</script>
+</body>
+</html>
